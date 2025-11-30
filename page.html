@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jewellery Site - Page</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #faf8f5;
+      margin: 0;
+      padding: 2rem;
+    }
+    .page-container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      
+    }
+    h1 {
+      color: #b8860b;
+      margin-bottom: 1rem;
+    }
+    p {
+      color: #555;
+      line-height: 1.6;
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 2rem;
+      background-color: #b8860b;
+      color: #fff;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-btn:hover {
+      background: #996d06;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <h1 id="pageTitle">Loading...</h1>
+    <p id="pageContent"></p>
+    <a href="XY.HTML" class="back-btn">← Back to Home</a>
+  </div>
+
+  <script>
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const type = urlParams.get("type");
+
+    const pageTitle = document.getElementById("pageTitle");
+    const pageContent = document.getElementById("pageContent");
+
+    switch(type) {
+      case "category":
+        pageTitle.textContent = "Shop by Category";
+        pageContent.textContent = "Browse jewellery by categories like Necklaces, Earrings, Bangles, Rings, and more.";
+        break;
+      case "profile":
+        pageTitle.textContent = "Your Profile";
+        pageContent.textContent = "Manage your account, view orders, and update personal details.";
+        break;
+      case "wishlist":
+        pageTitle.textContent = "Your Wishlist";
+        pageContent.textContent = "Save your favourite jewellery items here for future purchase.";
+        break;
+      case "premium":
+        pageTitle.textContent = "Premium Membership";
+        pageContent.textContent = "Get exclusive discounts, early access to sales, and premium customer support.";
+        break;
+      case "menu":
+        pageTitle.textContent = "Menu";
+        pageContent.textContent = "Explore all sections of our store including Categories, Offers, and Premium services.";
+        break;
+      default:
+        pageTitle.textContent = "Page Not Found";
+        pageContent.textContent = "Sorry, this page doesn't exist. Please go back to the home page.";
+    }
+  </script>
+</body>
+</html>
